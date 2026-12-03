@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Beyond Publication Bias: Characterizing and Understanding Missing Results in Economics · Pre-Registration Lessons</title>
+<meta name="description" content="The file drawer in economics RCTs, step by step: 58% of pre-registered hypotheses have no public result, nearly two-thirds of available results are null, and an experiment on the authors investigates what stands in the way of reporting." />
+<style>
+  /* ====================================================================
+     v1 — EDITORIAL. A refined, magazine-style treatment built around the
+     scrollytelling waterfall. Muted ink palette, one restrained ochre
+     accent, generous whitespace, a narrow reading column with full-bleed
+     charts. Self-contained: all design tokens defined here.
+     ==================================================================== */
+
+  :root{
+    --ink:        #14171c;   /* near-black body */
+    --ink-soft:   #3a3f47;
+    --muted:      #7a7f87;
+    --line:       #e4e0d8;   /* warm hairline */
+    --bg:         #faf8f3;   /* paper / cream */
+    --bg-soft:    #f2efe8;
+    --panel:      #ffffff;
+    --accent:     #a8521c;   /* terracotta — the single accent */
+    --accent-dk:  #803c12;
+    --accent-bg:  #f4e7dc;
+    --red:        #9c3a1c;   /* the "file drawer" red, dialed to terracotta */
+    --maxw-read:  640px;     /* narrow comfortable reading column */
+    --maxw-wide:  1180px;
+    --radius:     2px;
+    --shadow:     none;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --sans:  "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  /* overflow-x:clip (not hidden) so it does NOT create a scroll container that breaks position:sticky */
+  html, body { overflow-x: clip; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--serif); font-size:19px; line-height:1.62;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; line-height:1.18; color:var(--ink); }
+  a{ color:var(--accent); text-decoration:none; }
+  a:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+  /* ---- reading column + full-bleed helpers ---- */
+  .read{ max-width:var(--maxw-read); margin-inline:auto; padding-inline:1.4rem; }
+  .wide{ max-width:var(--maxw-wide); margin-inline:auto; padding-inline:1.4rem; }
+  .read p, .read ul, .read table, .read .equation { margin-left:auto; margin-right:auto; }
+
+  /* ---- top navigation (kept for the JS nav-height measurement) ---- */
+  .site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,248,243,.92); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw-wide); margin-inline:auto; padding:.7rem 1.4rem;
+    display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  }
+  .site-nav .brand{
+    font-family:var(--sans); font-weight:700; letter-spacing:.02em;
+    color:var(--ink); text-transform:uppercase; font-size:.82rem;
+  }
+  .site-nav .brand span{ color:var(--accent); }
+  .site-nav ul{ list-style:none; display:flex; gap:1.2rem; margin:0; padding:0; flex-wrap:wrap; }
+  .site-nav .navlink{
+    font-family:var(--sans); font-size:.78rem; letter-spacing:.03em; text-transform:uppercase;
+    color:var(--muted);
+  }
+  .site-nav .navlink:hover{ color:var(--ink); text-decoration:none; }
+  .site-nav .navlink.active{ color:var(--accent); }
+
+  /* ---- hero ---- */
+  .hero{ padding:7rem 0 3.5rem; text-align:center; }
+  .hero .eyebrow{
+    font-family:var(--sans); font-size:.74rem; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:1.6rem;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6.2vw, 4.4rem); font-weight:600; letter-spacing:-.015em;
+    margin:0 auto 1.6rem; max-width:22ch;
+  }
+  .hero h1 .h1-sub{ display:block; font-size:.5em; font-weight:500; line-height:1.25; margin-top:.5rem; color:var(--ink-soft); text-wrap:balance; }
+  .hero .lede{
+    font-size:1.18rem; color:var(--ink-soft); max-width:var(--maxw-read);
+    margin:0 auto; font-style:italic;
+  }
+  .hero .rule{ width:54px; height:2px; background:var(--accent); margin:2.6rem auto 0; }
+
+  /* ---- byline / kicker ---- */
+  .kicker{
+    font-family:var(--sans); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--accent); text-align:center; margin:0 0 .7rem;
+  }
+  section.chapter{ padding:4.5rem 0; }
+  section.chapter + section.chapter{ border-top:1px solid var(--line); }
+  .chapter h2{ font-size:clamp(1.9rem, 4vw, 2.7rem); text-align:center; margin:0 auto 1.4rem; max-width:18ch; }
+  .chapter .dek{
+    text-align:center; color:var(--ink-soft); font-style:italic; font-size:1.1rem;
+    max-width:var(--maxw-read); margin:0 auto 2.4rem;
+  }
+  p.drop{ margin-top:0; }
+  p.drop::first-letter{
+    font-size:3.4rem; line-height:.8; float:left; padding:.1rem .55rem .1rem 0;
+    font-weight:600; color:var(--accent);
+  }
+
+  .small{ font-size:.86rem; }
+  .muted{ color:var(--muted); }
+  hr.soft{ border:0; border-top:1px solid var(--line); margin:2.4rem auto; max-width:var(--maxw-read); }
+
+  /* ---- figure frames (full-bleed charts) ---- */
+  .vizfig{ margin:2.4rem 0; }
+  .viz-frame svg, figure img, table.data { max-width:100%; }
+  .viz-frame{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.2rem 1.2rem .6rem; margin:1.4rem auto;
+  }
+  .viz-frame svg{ width:100%; height:auto; display:block; }
+  .viz-caption{
+    font-family:var(--sans); font-size:.82rem; color:var(--muted); line-height:1.5;
+    max-width:var(--maxw-read); margin:.8rem auto 0; text-align:center;
+  }
+
+  .viz-head h2, .viz-head h3{ text-align:center; }
+
+  /* ---- controls / toggles ---- */
+  .viz-controls{ display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .viz-btn{
+    font-family:var(--sans); font-size:.76rem; letter-spacing:.04em; text-transform:uppercase;
+    font-weight:600; cursor:pointer; color:var(--ink-soft);
+    border:1px solid var(--line); background:var(--panel);
+    border-radius:999px; padding:.4rem 1rem; transition:all .15s ease;
+  }
+  .viz-btn:hover{ border-color:var(--accent); color:var(--accent); }
+  .viz-btn.on{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .viz-hint{ font-family:var(--sans); font-size:.74rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+
+  /* ---- tooltip ---- */
+  #viz-tip{
+    position:fixed; z-index:200; pointer-events:none; opacity:0; transition:opacity .1s ease;
+    background:rgba(20,23,28,.96); color:#fff; font-family:var(--sans); font-size:.78rem; line-height:1.45;
+    padding:.55rem .7rem; border-radius:4px; max-width:260px; box-shadow:0 6px 24px rgba(0,0,0,.28);
+  }
+  #viz-tip .swatch{ display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.35rem; vertical-align:-1px; }
+
+  .wf-row{ opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease; }
+  .wf-row.show{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ .wf-row{ transition:none; } }
+  .wf-seg:hover{ filter:brightness(1.06); }
+
+  .viz-legend{ display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center; font-family:var(--sans); font-size:.8rem; color:var(--ink-soft); margin:.4rem auto .2rem; }
+  .viz-legend span.dot{ display:inline-block; width:.8rem; height:.8rem; border-radius:2px; margin-right:.35rem; vertical-align:-1px; }
+  .fd6-bar:hover{ filter:brightness(1.07); }
+
+  .defnote{
+    font-family:var(--sans); font-size:.85rem; color:var(--ink-soft); background:var(--bg-soft);
+    border-left:3px solid var(--accent); border-radius:0; padding:.7rem 1rem; margin:.8rem auto;
+    max-width:var(--maxw-read);
+  }
+
+  /* ---- stat band ---- */
+  .stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+    margin:2.4rem auto;
+  }
+  .stat{ padding:1.8rem 1.2rem; text-align:center; }
+  .stat + .stat{ border-left:1px solid var(--line); }
+  .stat .big{
+    font-family:var(--serif); font-size:clamp(2.6rem,6vw,3.6rem); font-weight:600;
+    color:var(--accent); line-height:1; letter-spacing:-.02em;
+  }
+  .stat .lbl{
+    font-family:var(--sans); font-size:.8rem; line-height:1.5; color:var(--ink-soft);
+    margin-top:.7rem;
+  }
+  @media (max-width:640px){ .stats{ grid-template-columns:1fr; } .stat + .stat{ border-left:0; border-top:1px solid var(--line); } }
+
+  /* ---- arms cards ---- */
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin:1.6rem auto; }
+  .card{ background:var(--panel); padding:1.3rem 1.2rem; }
+  .card .num{ font-family:var(--sans); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .card h3{ margin:.5rem 0 .4rem; font-size:1.12rem; }
+  .card p{ margin:0; font-size:.92rem; color:var(--ink-soft); }
+
+  /* ---- equation ---- */
+  .equation{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.6rem 1.2rem; margin:1.8rem auto; text-align:center;
+    font-family:var(--serif); font-size:1.45rem; max-width:var(--maxw-read);
+  }
+  .equation .term{ font-style:italic; font-weight:600; }
+  .equation .op{ color:var(--muted); margin:0 .25rem; }
+  .equation .cap{ display:block; font-family:var(--sans); font-size:.78rem; letter-spacing:.02em; color:var(--muted); margin-top:.9rem; text-transform:none; font-style:normal; }
+
+  /* ---- data table ---- */
+  table.data{ width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.9rem; margin:1.4rem auto; }
+  table.data th, table.data td{ padding:.6rem .7rem; text-align:right; border-bottom:1px solid var(--line); }
+  table.data th:first-child, table.data td:first-child{ text-align:left; }
+  table.data thead th{ font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--ink); }
+  table.data tbody tr:hover{ background:var(--bg-soft); }
+
+  /* ---- collapsibles ---- */
+  details.fold{ margin:1.2rem auto; max-width:var(--maxw-read); border-top:1px solid var(--line); padding-top:.9rem; }
+  details.fold summary{ cursor:pointer; list-style:none; font-family:var(--sans); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); }
+  details.fold summary h3{ display:inline; font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; font-family:var(--sans); color:var(--accent); }
+  details.fold[open] summary{ margin-bottom:.8rem; }
+  details.fold figure{ margin:0; }
+  details.fold figure img{ width:100%; border:1px solid var(--line); }
+  details.fold figcaption{ font-family:var(--sans); font-size:.8rem; color:var(--muted); margin-top:.5rem; }
+
+  /* ---- pager / footer ---- */
+  .pager{ display:flex; align-items:center; max-width:var(--maxw-read); margin:3rem auto 0; padding:0 1.4rem; font-family:var(--sans); font-size:.85rem; }
+  .pager .spacer{ flex:1; }
+  .site-footer{ border-top:1px solid var(--line); margin-top:4rem; padding:2.4rem 0; }
+  .site-footer .muted{ font-family:var(--sans); font-size:.8rem; text-align:center; }
+
+  /* ====================================================================
+     scrollytelling waterfall — MECHANICS MUST KEEP WORKING
+     ==================================================================== */
+  .scrolly{ position:relative; }
+  .scrolly-graphic{
+    position:sticky; top:0; height:100vh;
+    width:100vw; margin-left:calc(50% - 50vw);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1.4rem; z-index:0; background:var(--bg);
+  }
+  .scrolly-graphic svg{ width:min(94vw,1320px); height:auto; }
+  #ep-svg{ max-height:calc(100vh - 110px); }
+  .scrolly-dots{ display:flex; gap:.55rem; justify-content:center; }
+  .scrolly-dots i{ width:8px; height:8px; border-radius:50%; background:var(--line); transition:background .3s, transform .3s; }
+  .scrolly-dots i.on{ background:var(--accent); transform:scale(1.5); }
+  .scrolly-steps{ position:relative; z-index:2; margin-top:-100vh; pointer-events:none; }
+  /* Each card sits in the middle of a step that is one screen plus --clear taller than the card,
+     so one card leaves the screen before the next arrives. The chart changes step when a step's
+     top crosses mid-screen, which falls halfway through that card-free stretch: the reader gets an
+     uncovered view of each state after its card and before the next one (about --clear/2 each). */
+  .scrolly-steps{ --clear:40vh; }
+  .scrolly-steps .step{ display:flex; align-items:center; justify-content:center; padding:calc(50vh + var(--clear) / 2) 1rem; }
+  .step-card{
+    pointer-events:auto;
+    background:rgba(250,248,243,.96); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+    border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:var(--radius);
+    padding:1.2rem 1.5rem; max-width:520px; text-align:left;
+    font-family:var(--serif); font-size:1.28rem; line-height:1.5; color:var(--ink);
+    opacity:.35; transition:opacity .35s ease, transform .35s ease;
+    box-shadow:0 10px 40px rgba(20,23,28,.08);
+  }
+  .step.active .step-card{ opacity:1; transform:translateY(-6px); }
+  @media (max-width:640px){
+    .scrolly-graphic svg{ width:96vw; }
+    .step-card{ font-size:1.08rem; max-width:92vw; }
+  }
+
+  /* availability-by-context: single figure selected via dropdown */
+  .ctx-select{ font-family:var(--sans); font-size:.95rem; padding:.45rem .65rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); color:var(--ink); max-width:100%; }
+  #ctx-figure{ border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:.8rem .9rem .5rem; margin:1.2rem auto .4rem; max-width:var(--maxw-wide); }
+  #ctx-figure .ctx-head h4{ margin:.1rem .15rem .05rem; font-size:1.15rem; color:var(--ink); font-family:var(--serif); }
+  #ctx-figure .ctx-head .sub{ font-family:var(--sans); font-size:.82rem; color:var(--muted); margin:0 .15rem .5rem; }
+  #ctx-figure .ctx-head .sub b{ color:var(--red); }
+  #ctx-figure svg{ width:100%; height:auto; display:block; }
+
+  @media (max-width:640px){
+    .hero{ padding:4.5rem 0 2.5rem; }
+    .hero h1{ font-size:2.1rem; }
+    .equation{ font-size:1.12rem; padding:1rem .7rem; }
+    .viz-head{ gap:.4rem; flex-direction:column; }
+    .site-nav ul{ margin-left:0; width:100%; }
+  }
+  .hero-stats{ margin:1.8rem 0 1.2rem; }
+  .hero-stats a.stat{ color:inherit; text-decoration:none; }
+  .hero-stats a.stat:hover .big{ text-decoration:underline; text-decoration-thickness:2px; }
+  /* index: static list after the hero + floating Contents button */
+  section[id]{ scroll-margin-top:64px; }
+  .toc{ max-width:var(--maxw-read); margin:1.4rem auto 0; text-align:left; }
+  .toc h4{ font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 .6rem; text-align:center; }
+  .toc ol{ list-style:none; margin:0; padding:0; columns:2; column-gap:2.4rem; }
+  .toc li{ break-inside:avoid; margin:0 0 .45rem; }
+  .toc a{ color:var(--ink); text-decoration:none; display:flex; gap:.6rem; line-height:1.35; }
+  .toc a:hover .t{ text-decoration:underline; }
+  .toc .n{ color:var(--accent); font-weight:700; min-width:1.2rem; }
+  @media (max-width:640px){ .toc ol{ columns:1; } }
+  #toc-fab{ position:fixed; right:18px; bottom:18px; z-index:60; font:600 .82rem/1 system-ui,sans-serif; letter-spacing:.06em;
+    text-transform:uppercase; padding:.7rem 1rem; border-radius:999px; border:1px solid var(--line); background:rgba(250,248,243,.96);
+    color:var(--ink); box-shadow:0 4px 14px rgba(0,0,0,.12); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s; }
+  #toc-fab.show{ opacity:1; pointer-events:auto; }
+  #toc-panel{ position:fixed; right:18px; bottom:70px; z-index:61; width:min(340px,calc(100vw - 36px)); max-height:70vh; overflow:auto;
+    background:#fffdf8; border:1px solid var(--line); border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.18); padding:1rem 1.1rem; display:none; }
+  #toc-panel.open{ display:block; }
+  #toc-panel .toc{ margin:0; } #toc-panel .toc ol{ columns:1; } #toc-panel .toc h4{ text-align:left; }
+  #toc-panel a.cur .t{ color:var(--accent); font-weight:700; }
+  /* closing call to read the paper */
+  .read-paper{ margin:4.5rem 0 0; padding:4.2rem 1.4rem 4.4rem; background:#1d2127; color:#f3efe6; text-align:center; }
+  .read-paper .kicker{ color:#e0a47a; }
+  .read-paper h2{ color:#fff; font-size:clamp(1.9rem,3.6vw,2.8rem); max-width:24ch; margin:.4rem auto .3rem; line-height:1.15; }
+  .read-paper .sub{ display:block; font-size:.55em; font-weight:500; color:#d9d3c7; margin-top:.4rem; text-wrap:balance; }
+  .read-paper .authors{ color:#bdb6a8; font-size:.98rem; max-width:60ch; margin:1rem auto 1.6rem; line-height:1.5; text-wrap:balance; }
+  .read-paper .pitch{ max-width:52ch; margin:0 auto 2rem; font-size:1.12rem; line-height:1.55; color:#ece7dc; }
+  .read-paper .cta{ display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font:600 1rem/1 system-ui,sans-serif;
+    letter-spacing:.04em; padding:1rem 1.8rem; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .15s, background .15s; }
+  .read-paper .cta:hover{ background:#c0622a; transform:translateY(-2px); }
+  .read-paper .alt{ display:block; margin-top:1.2rem; font-size:.92rem; }
+  .read-paper .alt a{ color:#e0a47a; }
+  #toc-panel .toc-paper{ display:block; margin-top:.8rem; padding-top:.7rem; border-top:1px solid var(--line); color:var(--accent); font-weight:700; text-decoration:none; }
+  .arm-row{ display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; justify-content:center; margin:.6rem 0; }
+</style>
+</head>
+<body>
+
+<!-- Top bar removed for now (2026-11-04, Fernando). To restore it, delete this comment wrapper.
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Pre-Registration <span>Lessons</span></a>
+    <ul>
+      <li><a class="navlink" href="index.html">Home</a></li>
+      <li><a class="navlink active" href="results-from-study.html">Results from Study</a></li>
+      <li><a class="navlink" href="results-reports.html">Results Reports</a></li>
+      <li><a class="navlink" href="best-practices.html">Best Practices</a></li>
+      <li><a class="navlink" href="prereg_best_practices_main.html">Guide</a></li>
+    </ul>
+  </div>
+</nav>
+-->
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Standardization of Hypotheses and Results in Economics: Paper I</div>
+    <h1>Beyond Publication Bias:<span class="h1-sub">Characterizing and Understanding Missing Results in Economics</span></h1>
+    <p class="lede">We encoded every pre-registered hypothesis in 317 RCTs registered on the AEA RCT Registry between 2015 and 2017, and searched for the results of each hypothesis eight to nine years after registration. We then ran a pre-registered experiment with the studies&rsquo; authors to investigate barriers to making results available.</p>
+    <div class="stats hero-stats">
+      <a class="stat" href="#fig-waterfall"><div class="big">42%</div><div class="lbl">of pre-registered hypotheses have publicly available results, on average across studies</div></a>
+      <a class="stat" href="#nulls"><div class="big">64.5%</div><div class="lbl">of available results are null</div></a>
+      <a class="stat" href="#rct"><div class="big">&minus;16.4pp</div><div class="lbl">percentage points in the share of missing results with direct engagement, a 26% reduction relative to the control group</div></a>
+    </div>
+    <nav class="toc" id="toc-static" aria-label="Contents"><h4>In this report</h4><ol></ol></nav>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================ -->
+  <!-- FIGURE 2: animated waterfall reveal (headline file drawer)    -->
+  <!-- The centerpiece: full-bleed scrollytelling.                   -->
+  <!-- ============================================================ -->
+  <section class="vizfig" id="fig-waterfall">
+    <div class="read">
+      <p class="kicker">Chapter One</p>
+      <div class="viz-head"><h2 id="file-drawer" style="margin:0 auto;">From pre-registration to available results</h2></div>
+      <p class="dek">Scroll down to follow the sample from all pre-registered studies to the share of hypotheses with publicly available results.</p>
+    </div>
+
+    <div class="scrolly" id="wf-scrolly">
+      <div class="scrolly-graphic">
+        <svg id="wf-svg" viewBox="0 0 1000 220" role="img"
+             aria-label="Chart evolving from all pre-registrations to the per-study file drawer."></svg>
+        <div class="scrolly-dots" id="wf-dots"></div>
+      </div>
+      <div class="scrolly-steps">
+        <div class="step" id="wf-s0" data-step="0"><div class="step-card"></div></div>
+        <div class="step" id="wf-s1" data-step="1"><div class="step-card"></div></div>
+        <div class="step" id="wf-s2" data-step="2"><div class="step-card"></div></div>
+        <div class="step" id="wf-s3" data-step="3"><div class="step-card"></div></div>
+      </div>
+    </div>
+
+    <div class="wide">
+      <div class="stats">
+        <div class="stat"><div class="big" id="s-fd">58%</div><div class="lbl">of pre-registered hypotheses have no publicly available result eight to nine years after registration</div></div>
+        <div class="stat"><div class="big" id="s-nohyp">12%</div><div class="lbl">of studies have a paper but no available results for any of their pre-registered hypotheses</div></div>
+        <div class="stat"><div class="big" id="s-allhyp">20%</div><div class="lbl">of studies have made results available for <em>all</em> of their pre-registered hypotheses</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="soft" />
+
+  <!-- ============================================================ -->
+  <!-- The file drawer, study by study (standalone texture)         -->
+  <!-- ============================================================ -->
+  <section class="chapter" id="study-by-study">
+    <div class="read">
+      <p class="kicker">Chapter Two</p>
+      <h2>Available results, study by study</h2>
+      <p class="dek">The same evidence, shown one study at a time.</p>
+      <p class="drop">Each bar below is one of the 317 studies. Its height is the share of the study&rsquo;s pre-registered hypotheses with an available result. On average across studies, results are available for only <strong>42%</strong> of pre-registered hypotheses nearly a decade after registration.</p>
+    </div>
+
+    <div class="scrolly" id="fdpre-scrolly">
+      <div class="scrolly-graphic">
+        <div class="viz-legend" id="fdpre-legend" style="margin-bottom:.4rem;"></div>
+        <svg id="fdpre-svg" viewBox="0 0 1000 430" role="img"
+             aria-label="Per-study fraction of hypotheses with a public result, all pre-registrations."></svg>
+        <div class="scrolly-dots" id="fdpre-dots"></div>
+      </div>
+      <div class="scrolly-steps">
+        <div class="step" data-step="0"><div class="step-card"></div></div>
+        <div class="step" data-step="1"><div class="step-card"></div></div>
+      </div>
+    </div>
+
+    <div class="read">
+      <p class="small muted" style="margin-top:1.6rem;">This study is a collaboration between the Berkeley Initiative
+        for Transparency in the Social Sciences (BITSS) and the Centre for Experimental Research on Fairness,
+        Inequality and Rationality (FAIR) at the Norwegian School of Economics.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Null results (visible, moved up): when results ARE reported   -->
+  <!-- ============================================================ -->
+  <section class="chapter" id="nulls">
+    <div class="read">
+      <p class="kicker">Chapter Three</p>
+      <h2>Null results among available results</h2>
+      <p class="dek">A common view is that missing results are mainly null results that researchers chose not to report. The available results do not fit that view.</p>
+      <p class="drop">On average across studies, <strong>64.5%</strong> of available results are null, with a <em>p</em>-value above 0.05. For almost <strong>30%</strong> of studies, at least 90% of available results are null, and the majority of studies (<strong>62%</strong>) report more null than non-null results.</p>
+      <p>The share of null results is strikingly consistent across types of hypotheses, definitions of availability and study characteristics. The one notable exception is studies published in top-5 journals, where <strong>51%</strong> of available results are null, compared with <strong>65%</strong> in other journals.</p>
+    </div>
+    <div class="wide">
+      <div class="viz-frame">
+        <svg id="null-svg" viewBox="0 0 1000 420" role="img"
+             aria-label="Histogram across studies of the share of available results that are null, with the average of 64.5%."></svg>
+      </div>
+      <p class="viz-caption">Distribution across studies of the share of available results that are null (the paper&rsquo;s Figure 3). Hover a bar for its share of studies.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Expert priors: scroll-morph from a flat "no consensus"        -->
+  <!-- ceiling to the real forecast distribution of fraction avail.  -->
+  <!-- ============================================================ -->
+  <section class="chapter" id="priors">
+    <div class="read">
+      <p class="kicker">Chapter Four</p>
+      <h2>Expert forecasts</h2>
+      <p class="dek">Before seeing the data, 68 experts forecast the share of pre-registered hypotheses with available results and the share of available results that are null. We compare their forecasts with what we find.</p>
+    </div>
+
+    <div class="scrolly" id="ep-scrolly">
+      <div class="scrolly-graphic">
+        <svg id="ep-svg" viewBox="0 0 1000 480" role="img"
+             aria-label="Forecasters' predicted fraction of pre-registered hypotheses that become available, morphing from a flat no-consensus ceiling to the actual clustered forecast distribution."></svg>
+        <div class="scrolly-dots" id="ep-dots"></div>
+      </div>
+      <div class="scrolly-steps">
+        <div class="step" id="ep-s0" data-step="0"><div class="step-card"></div></div>
+        <div class="step" id="ep-s1" data-step="1"><div class="step-card"></div></div>
+        <div class="step" id="ep-s2" data-step="2"><div class="step-card"></div></div>
+        <div class="step" id="ep-s3" data-step="3"><div class="step-card"></div></div>
+        <div class="step" id="ep-s4" data-step="4"><div class="step-card"></div></div>
+        <div class="step" id="ep-s5" data-step="5"><div class="step-card"></div></div>
+        <div class="step" id="ep-s6" data-step="6"><div class="step-card"></div></div>
+        <div class="step" id="ep-s7" data-step="7"><div class="step-card"></div></div>
+        <div class="step" id="ep-s8" data-step="8"><div class="step-card"></div></div>
+        <div class="step" id="ep-s9" data-step="9"><div class="step-card"></div></div>
+        <div class="step" id="ep-s10" data-step="10"><div class="step-card"></div></div>
+      </div>
+    </div>
+    <div class="read">
+      <p class="small muted">Experts also underestimated the number of hypotheses per study, with a median forecast of 4 compared with an observed median of 9.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Availability by context (Table 2): one figure + dropdown      -->
+  <!-- ============================================================ -->
+  <section class="chapter" id="context">
+    <div class="read">
+      <p class="kicker">Chapter Five</p>
+      <h2>Availability across hypotheses, definitions and studies</h2>
+      <p class="dek">The share of available results by type of hypothesis, by definition of availability and by study characteristic (the paper&rsquo;s Table 2). Choose a comparison from the menu.</p>
+      <p class="drop">The share of available results is much lower for heterogeneity hypotheses than for main hypotheses (22% vs. 45%). It also falls under stricter definitions of availability: 35% of results are reported in the main body of a paper, and 24% are reported there without modifications to the pre-registered hypothesis. The share is lower for studies conducted in low- and middle-income countries (38% vs. 50%) and, among published studies, for papers in top-5 journals (41% vs. 55% in other journals). It is only marginally higher for studies with a pre-analysis plan (44% vs. 41%). Hover over a bar to see a single study.</p>
+    </div>
+    <div class="wide">
+      <div class="viz-controls">
+        <label for="ctx-select" class="viz-hint" style="font-size:.8rem;">Compare studies by</label>
+        <select id="ctx-select" class="ctx-select"></select>
+      </div>
+      <div id="ctx-figure"></div>
+      <p class="viz-caption" id="ctx-caption"></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- The RCT + interactive Figure 6 with definition toggle        -->
+  <!-- ============================================================ -->
+  <section class="chapter" id="rct">
+    <div class="read">
+      <p class="kicker">Chapter Six</p>
+      <h2>What stands in the way of reporting?</h2>
+      <p class="dek">A pre-registered randomized experiment designed to investigate barriers to making results available. Three treatment arms address three potential constraints: awareness, engagement and resources. About six months after the interventions, we searched again for the results of every pre-registered hypothesis.</p>
+    </div>
+
+    <div class="scrolly" id="rct-scrolly">
+      <div class="scrolly-graphic">
+        <svg id="rct-svg" viewBox="0 0 1000 480" role="img"
+             aria-label="The experiment step by step: the four arms, author engagement, effects by arm, and null results among recovered results."></svg>
+        <div class="scrolly-dots" id="rct-dots"></div>
+      </div>
+      <div class="scrolly-steps">
+        <div class="step" data-step="0"><div class="step-card"></div></div>
+        <div class="step" data-step="1"><div class="step-card"></div></div>
+        <div class="step" data-step="2"><div class="step-card"></div></div>
+        <div class="step" data-step="3"><div class="step-card"></div></div>
+        <div class="step" data-step="4"><div class="step-card"></div></div>
+        <div class="step" data-step="5"><div class="step-card"></div></div>
+        <div class="step" data-step="6"><div class="step-card"></div></div>
+        <div class="step" data-step="7"><div class="step-card"></div></div>
+        <div class="step" data-step="8"><div class="step-card"></div></div>
+      </div>
+    </div>
+
+    <div class="read">
+      <h3 style="margin-top:2.4rem;">Study by study</h3>
+      <p>Choose a group to see the changes in each of its studies. <b>Gray</b> shows results available at baseline, <b style="color:var(--accent)">terracotta</b> results found in the follow-up, and <b style="color:#2f6f9c">blue</b> results that are not available but for which the authors gave an explanation. The white space above each bar is the share of missing results, with neither a result nor an explanation.</p>
+    </div>
+
+    <div class="wide">
+      <div class="arm-row">
+        <label for="arm-select" class="viz-hint" style="font-size:.8rem;">Group</label>
+        <select id="arm-select" class="ctx-select">
+          <option value="pooled">All three treatment arms</option>
+          <option value="control">Control (no contact)</option>
+          <option value="T1">Awareness</option>
+          <option value="T2">Engagement</option>
+          <option value="T3">Resources</option>
+        </select>
+        <span id="fd6-toggle">
+          <button class="viz-btn on" data-key="avail" type="button">Available results</button>
+          <button class="viz-btn" data-key="null" type="button">Null results</button>
+        </span>
+      </div>
+      <div class="viz-legend" id="fd6-legend"></div>
+      <div class="viz-frame">
+        <svg id="fd6-svg" viewBox="0 0 1000 430" role="img"
+             aria-label="Per-study stacked bars for the chosen group: available at baseline, found in the follow-up, and explained."></svg>
+      </div>
+      <p class="viz-caption" id="fd6-caption"></p>
+    </div>
+
+    <div class="read">
+      <p style="margin-top:1.6rem;">Raising awareness alone did not increase the availability of results, although it did lead authors to explain some missing results. Direct engagement increased both. Offering research assistance in addition did not significantly improve outcomes. The newly available results were not more likely to be null than those available at baseline, so the experiment provides no evidence that null results are disproportionately withheld.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Heterogeneity and spillovers (paper sections 4.3 and 4.4)     -->
+  <!-- ============================================================ -->
+  <section class="chapter" id="robust">
+    <div class="read">
+      <p class="kicker">Chapter Seven</p>
+      <h2>Heterogeneous responses and possible spillovers</h2>
+      <p class="dek">We examine whether the treatment effects differ across subgroups of studies, and whether the interventions had spillovers through co-author networks, from a treated study to other studies by the same authors.</p>
+      <p class="drop">Treatment effects are similar across subgroups. The positive effect of the Engagement treatment on availability is observed for studies with and without a pre-analysis plan, and in high-income as well as low- and middle-income countries, with similar magnitudes. We find only a few statistically significant differences, and joint tests do not reject that the effects are the same across subgroups.</p>
+      <details class="fold">
+        <summary><h3>Heterogeneous treatment effects, by subgroup</h3></summary>
+        <figure>
+          <img src="figs/heterogeneity.png" alt="Treatment effects on available, explained, missing and null results, by pre-analysis plan and country income" />
+          <figcaption>Effects of each treatment on available, explained, missing and null results, by subgroup, with
+            95% confidence intervals (the paper&rsquo;s Figure 6).</figcaption>
+        </figure>
+      </details>
+      <p style="margin-top:1.4rem;">Spillovers could arise because many studies share authors. Of the 317 studies, 182 share no author with another study in the sample, and the rest form 45 separate co-author networks. We find no statistically significant spillovers onto either control or treated studies, for any of the four outcomes.</p>
+      <details class="fold">
+        <summary><h3>The co-author networks</h3></summary>
+        <figure>
+          <img src="figs/spillover_network.png" alt="Co-author networks among the studies, by treatment arm" />
+          <figcaption>Each node is a study; a line means two studies share at least one author. The shape shows the
+            treatment arm (the paper&rsquo;s Figure 7).</figcaption>
+        </figure>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- What it means (paper conclusion)                              -->
+  <!-- ============================================================ -->
+  <section class="chapter" id="meaning">
+    <div class="read">
+      <p class="kicker">Chapter Eight</p>
+      <h2>Conclusion</h2>
+      <p class="drop">Nearly a decade after registration, results are publicly available for only 42% of pre-registered hypotheses, even though 81% of studies have produced some research output. Looking only at whether studies produce research outputs therefore understates the extent of missing results.</p>
+      <p>The findings challenge the view that missing results are primarily driven by the selective reporting of null results. Nearly two-thirds of available results are null, and the results made available during the follow-up are not significantly more likely to be null than those available at baseline. One possibility is that selective reporting depends on which findings fit a paper&rsquo;s narrative, whether they are significant or null.</p>
+      <p>Studies published in top-5 journals report results for fewer of their pre-registered hypotheses, and fewer null results. This pattern is consistent with more selective reporting in these papers, although other explanations cannot be ruled out.</p>
+      <p>The experiment also shows how difficult it is to recover missing results after the research is completed. Even with direct engagement, almost half of pre-registered hypotheses do not have an available result. This points to the importance of making the reporting of pre-registered results a normal part of the research process, for instance through standardized Results Reports integrated into research registries.</p>
+    </div>
+  </section>
+
+  <section class="read-paper" id="read-paper">
+    <p class="kicker">Read the paper</p>
+    <h2>Beyond Publication Bias:<span class="sub">Characterizing and Understanding Missing Results in Economics</span></h2>
+    <p class="authors">Fernando Hoces de la Guardia, Edward Miguel, Gufran Pathan, Akash Shaji,
+      Viviane Helena Silva da Rocha, Erik &Oslash;. S&oslash;rensen and Bertil Tungodden</p>
+    <a class="cta" href="https://fhoces.github.io/files/jmp.pdf" target="_blank" rel="noopener">Read the paper (PDF) &rarr;</a>
+    <span class="alt">Pre-registered on the AEA RCT Registry:
+      <a href="https://www.socialscienceregistry.org/trials/13755" target="_blank" rel="noopener">AEARCTR-0013755</a></span>
+  </section>
+
+  <!-- Removed for now (2026-11-04, Fernando). To restore, delete this comment wrapper.
+  <div class="read">
+    <p class="small muted" style="margin-top:2.5rem;">These findings motivate the rest of this site. The <a href="index.html#lessons">six elements of a clear hypothesis</a> reduce ambiguity at registration, and the <a href="results-reports.html">Results Report template</a> makes it easier to report every pre-registered hypothesis afterward.</p>
+  </div>
+  -->
+
+  <div class="pager">
+    <a href="index.html">&larr; Home</a>
+    <span class="spacer"></span>
+    <a href="results-reports.html">Next: Results Reports &rarr;</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p class="muted">Pre-Registration Lessons &middot; RGPB project (AEARCTR-0013755)</p></div>
+</footer>
+
+<button id="toc-fab" type="button" aria-expanded="false" aria-controls="toc-panel">Contents</button>
+<div id="toc-panel"><nav class="toc" aria-label="Contents"><h4>Contents</h4><ol></ol><a class="toc-paper" href="#read-paper">Read the paper &rarr;</a></nav></div>
+<div id="viz-tip" role="tooltip"></div>
+
+<script src="data/figs_data.js"></script>
+<script>
+/* ====================== index (built from the chapters) ====================== */
+(function(){
+  const NUM={One:1,Two:2,Three:3,Four:4,Five:5,Six:6,Seven:7,Eight:8,Nine:9,Ten:10};
+  const secs=[...document.querySelectorAll('main section[id]')].filter(s=>s.querySelector('.kicker')&&s.querySelector('h2')&&/Chapter/.test(s.querySelector('.kicker').textContent));
+  const items=secs.map(s=>({id:s.id, n:NUM[(s.querySelector('.kicker').textContent.match(/Chapter (\w+)/)||[])[1]]||'',
+    t:s.querySelector('h2').textContent.replace(/\s+/g,' ').trim()}));
+  function fill(ol){ items.forEach(it=>{ const li=document.createElement('li');
+    li.innerHTML='<a href="#'+it.id+'"><span class="n">'+it.n+'</span><span class="t"></span></a>';
+    li.querySelector('.t').textContent=it.t; ol.appendChild(li); }); }
+  document.querySelectorAll('.toc ol').forEach(fill);
+  const fab=document.getElementById('toc-fab'), panel=document.getElementById('toc-panel'), stat=document.getElementById('toc-static');
+  function close(){ panel.classList.remove('open'); fab.setAttribute('aria-expanded','false'); }
+  fab.addEventListener('click',e=>{ e.stopPropagation(); const o=panel.classList.toggle('open'); fab.setAttribute('aria-expanded',o?'true':'false'); });
+  panel.addEventListener('click',e=>{ if(e.target.closest('a')) close(); });
+  document.addEventListener('click',e=>{ if(!panel.contains(e.target) && e.target!==fab) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  // show the button once the static index has scrolled away
+  if(stat) new IntersectionObserver(es=>es.forEach(en=>fab.classList.toggle('show',!en.isIntersecting && en.boundingClientRect.top<0))).observe(stat);
+  // highlight the chapter in view
+  const links=[...panel.querySelectorAll('a')];
+  const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id)); }),
+    {rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(s=>io.observe(s));
+})();
+
+/* ====================== shared helpers ====================== */
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){
+  const n = document.createElementNS(SVGNS, tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+const pct  = x => (100*x).toFixed(1).replace(/\.0$/,'') + "%";
+const pct0 = x => Math.round(100*x) + "%";
+const tip = document.getElementById('viz-tip');
+function showTip(html, evt){ tip.innerHTML = html; tip.style.opacity = 1; moveTip(evt); }
+function moveTip(evt){
+  const pad=14, w=tip.offsetWidth, h=tip.offsetHeight;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  if (x+w>window.innerWidth)  x=evt.clientX-w-pad;
+  if (y+h>window.innerHeight) y=evt.clientY-h-pad;
+  tip.style.left=x+"px"; tip.style.top=y+"px";
+}
+function hideTip(){ tip.style.opacity = 0; }
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ====================== FIGURE 2: full-bleed scrollytelling waterfall (responsive) ====================== */
+/* Desktop: horizontal bar that subdivides left->right. Mobile (<=640px): vertical column
+   that subdivides top->bottom, with the per-study texture as horizontal rows. */
+(function(){
+  const F = window.FIG2;
+  const svg = document.getElementById('wf-svg');
+  if (!F || !svg) return;
+  const DARK="#3a3f47", MED="#9a958a", LINE="#3a3f47", INK="#14171c";
+  const anyP=F.any_paper, allH=F.all_hyp, someH=F.some_hyp, noH=F.no_hyp;
+  const foundEdge=allH+someH, N=F.n_studies;
+
+  const caps=[
+    "The sample consists of "+N+" studies pre-registered on the AEA RCT Registry between 2015 and 2017.",
+    "Most studies have produced a published paper, working paper or report. About one in five has no publicly available research output.",
+    "About one in five studies has made results available for <em>all</em> of its pre-registered hypotheses. Nearly half have done so for some but not all, and about one in eight has a paper but no available results for any of its hypotheses.",
+    "On average across studies, <b style='color:#9c3a1c'>"+pct0(F.file_drawer)+"</b> of pre-registered hypotheses have no publicly available result. This is the file drawer."
+  ];
+  const stepEls=[...document.querySelectorAll('#wf-scrolly .step')];
+  stepEls.forEach((s,i)=>{ const c=s.querySelector('.step-card'); if(c) c.innerHTML=caps[i]; });
+  const dotsWrap=document.getElementById('wf-dots');
+  const dots=caps.map(()=>{ const d=document.createElement('i'); dotsWrap.appendChild(d); return d; });
+
+  const isVertical=()=>window.matchMedia('(max-width: 640px)').matches;
+  let groups=[], d3=[], growState3=null, vertical=false, cur=0;
+
+  function build(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    groups=[]; d3=[];
+    vertical=isVertical();
+    let M0,Mlen,cross0,crossLen;
+    if(vertical){ svg.setAttribute('viewBox','0 0 520 860'); M0=40; Mlen=780; cross0=70;  crossLen=380; }
+    else        { svg.setAttribute('viewBox','0 0 1000 280'); M0=60; Mlen=880; cross0=55;  crossLen=170; }
+    const mf=f=>M0+f*Mlen;
+
+    function mk(t,a,p){ return el(t,a,p||svg); }
+    function grp(){ const g=mk('g',{class:'wf-state'}); g.setAttribute('opacity',0); g.setAttribute('style','transition:opacity .5s ease'); groups.push(g); return g; }
+    function seg(g,f0,f1,fill,stroke,dash){
+      const a = vertical
+        ? {x:cross0, y:mf(f0), width:crossLen, height:mf(f1)-mf(f0)}
+        : {x:mf(f0), y:cross0, width:mf(f1)-mf(f0), height:crossLen};
+      a.fill=fill; a.stroke=stroke||fill; a["stroke-width"]=1.2;
+      const r=mk('rect',a,g); if(dash) r.setAttribute('stroke-dasharray','6 5'); return r;
+    }
+    function lab(g,f0,f1,text,size,fill){
+      const mc=(mf(f0)+mf(f1))/2, cc=cross0+crossLen/2;
+      const x=vertical?cc:mc, y=vertical?mc:cc;
+      const t=mk('text',{x:x,y:y,"text-anchor":"middle","dominant-baseline":"middle","font-size":size||18,fill:fill||INK},g);
+      const lines=text.split("\n");
+      lines.forEach((ln,i)=>{ const ts=el('tspan',{x:x,dy:(i===0?-(lines.length-1)*0.55+"em":"1.1em")},t); ts.textContent=ln; });
+      return t;
+    }
+
+    const g0=grp(); seg(g0,0,1,DARK); lab(g0,0,1,"All pre-registrations\n(N="+N+")",vertical?17:20,"#fff");
+
+    const g1=grp(); seg(g1,0,anyP,DARK); seg(g1,anyP,1,"#fff",LINE);
+    lab(g1,0,anyP,"Any paper\n("+pct(anyP)+")",vertical?16:19,"#fff"); lab(g1,anyP,1,"No paper\n("+pct(F.no_paper)+")",13,INK);
+
+    const g2=grp(); seg(g2,0,allH,DARK); seg(g2,allH,allH+someH,MED); seg(g2,allH+someH,anyP,"#fff",LINE,true); seg(g2,anyP,1,"#fff",LINE);
+    lab(g2,0,allH,"All\n("+pct(allH)+")",12,"#fff"); lab(g2,allH,allH+someH,"Some hypotheses\n("+pct(someH)+")",vertical?14:16,"#fff"); lab(g2,allH+someH,anyP,"None\n("+pct(noH)+")",12,INK);
+
+    const g3=grp();
+    const cont = vertical ? {x:cross0,y:M0,width:crossLen,height:Mlen} : {x:M0,y:cross0,width:Mlen,height:crossLen};
+    mk('rect',{...cont,fill:"#fff",stroke:"#e3e8ee"},g3);
+    const arr=F.per_study_avail, n=arr.length, step=Mlen/n;
+    arr.forEach((v,i)=>{
+      const m0=M0+i*step, len=Math.max(step,0.6), full=v*crossLen;
+      const a = vertical
+        ? {x:cross0, y:m0, width:0,   height:len}     // row grows in width
+        : {x:m0,     y:cross0+crossLen, width:len, height:0}; // column grows up
+      a.fill=(v>0?DARK:"#eef1f5");
+      const r=mk('rect',a,g3); r.setAttribute('data-full',full); d3.push(r);
+    });
+    [foundEdge,anyP].forEach(f=>{
+      const a = vertical ? {x1:cross0,x2:cross0+crossLen,y1:mf(f),y2:mf(f)} : {x1:mf(f),x2:mf(f),y1:cross0,y2:cross0+crossLen};
+      mk('line',{...a,stroke:LINE,"stroke-dasharray":"5 4","stroke-width":1},g3);
+    });
+    const avgCross = vertical ? cross0 + F.ave_frac_avail*crossLen : cross0+crossLen - F.ave_frac_avail*crossLen;
+    const al = vertical ? {x1:avgCross,x2:avgCross,y1:mf(0),y2:mf(anyP)} : {x1:mf(0),x2:mf(anyP),y1:avgCross,y2:avgCross};
+    mk('line',{...al,stroke:"#a8521c","stroke-width":2,"stroke-dasharray":"2 3"},g3);
+
+    growState3=function(){
+      const dur=reduceMotion?0:800, t0=performance.now();
+      function fr(t){ const k=dur===0?1:Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+        d3.forEach(r=>{ const full=+r.getAttribute('data-full');
+          if(vertical){ r.setAttribute('width', full*e); }
+          else { r.setAttribute('height', full*e); r.setAttribute('y', cross0+crossLen-full*e); }
+        });
+        if(k<1) requestAnimationFrame(fr);
+      } requestAnimationFrame(fr);
+    };
+
+    groups.forEach((g,i)=>g.setAttribute('opacity', i===cur?1:0));
+    if(cur===3 && growState3) growState3();
+  }
+
+  function setStep(k){
+    cur=k;
+    groups.forEach((g,i)=>g.setAttribute('opacity', i===k?1:0));
+    stepEls.forEach((s,i)=>s.classList.toggle('active', i===k));
+    dots.forEach((d,i)=>d.classList.toggle('on', i===k));
+    if(k===3 && growState3) growState3();
+  }
+
+  build();
+  setStep(0);
+
+  // keep the pinned graphic clear of the sticky nav (which would otherwise cover the top of the chart)
+  const navEl=document.querySelector('.site-nav');
+  const gfx=document.querySelector('.scrolly-graphic');
+  function fitNav(){ const h=navEl?navEl.offsetHeight:0; if(gfx){ gfx.style.top=h+'px'; gfx.style.height='calc(100vh - '+h+'px)'; } }
+  fitNav();
+  window.addEventListener('resize', fitNav);
+
+  let rt, wasV=isVertical();
+  window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{
+    const nv=isVertical(); if(nv!==wasV){ wasV=nv; build(); setStep(cur); } fitNav();
+  },200); });
+
+  const io=new IntersectionObserver((es)=>{ es.forEach(en=>{ if(en.isIntersecting) setStep(+en.target.dataset.step); }); },
+    {rootMargin:"-50% 0px -50% 0px", threshold:0});
+
+  const qs=new URLSearchParams(location.search);
+  if(qs.has('wfstep')){
+    const k=Math.max(0,Math.min(3,parseInt(qs.get('wfstep'),10)||0));
+    const sc=document.getElementById('wf-scrolly'); if(sc) sc.scrollIntoView();
+    setStep(k);
+  } else {
+    stepEls.forEach(s=>io.observe(s));
+  }
+})();
+
+/* ====================== PANEL D: study-by-study drawer with scroll-reveal null overlay ====================== */
+/* Step 0: all gray (total available). Step 1: amber animates in from the top of each bar,
+   gray simultaneously shrinks to make room, revealing the null fraction as a subset of what's reported. */
+(function(){
+  const F=window.FIG2;
+  const svg=document.getElementById('fdpre-svg');
+  if(!F||!svg) return;
+  const W=1000,L=70,R=16,T=16,B=46,H=430, plotW=W-L-R, plotH=H-T-B;
+  const xf=f=>L+f*plotW, yf=v=>T+(1-v)*plotH;
+  const POS="#9a958a", NULLC="#d68a3a", INK="#14171c";
+  const data=F.per_study||F.per_study_avail.map(a=>({a:a,k:0}));
+
+  // Axes
+  el("line",{x1:L,x2:W-R,y1:yf(0),y2:yf(0),stroke:"#c7d0da"},svg);
+  el("line",{x1:L,x2:L,y1:T,y2:yf(0),stroke:"#c7d0da"},svg);
+  [0,.25,.5,.75,1].forEach(v=>{
+    el("line",{x1:L-4,x2:L,y1:yf(v),y2:yf(v),stroke:"#c7d0da"},svg);
+    el("text",{x:L-8,y:yf(v)+4,"text-anchor":"end","font-size":12,fill:"#6b7785"},svg).textContent=Math.round(v*100)+"%";
+  });
+  el("text",{x:18,y:T+plotH/2,"font-size":12,fill:INK,"text-anchor":"middle",transform:"rotate(-90 18 "+(T+plotH/2)+")"},svg).textContent="Hypotheses found (%)";
+  const n=data.length, bw=plotW/n;
+  el("text",{x:L+plotW/2,y:H-8,"text-anchor":"middle","font-size":12,fill:"#6b7785"},svg).textContent="Each bar = one study (all pre-registrations, N="+n+"), sorted";
+
+  // Bars: gray starts at full 'a', amber starts at height 0
+  const grayBars=[], nullBars=[];
+  data.forEach((d,i)=>{
+    const x=xf(0)+i*bw, w=Math.max(bw,0.6), a=d.a, k=Math.min(d.k,a), posH=a-k;
+    const g=el("g",{},svg);
+    // Gray bar \u2014 full available height in step 0, shrinks to posH in step 1
+    const gr=el("rect",{x,y:yf(a),width:w,height:plotH*a,fill:(a>0?POS:"#eef1f5")},g);
+    gr._s0y=yf(a); gr._s0h=plotH*a;
+    gr._s1y=yf(posH>0?posH:0); gr._s1h=plotH*posH;
+    grayBars.push(gr);
+    // Amber bar \u2014 hidden at step 0, grows down from top of available in step 1
+    const nr=el("rect",{x,y:yf(a),width:w,height:0,fill:NULLC},g);
+    nr._topY=yf(a); nr._targetH=plotH*k;
+    nullBars.push(nr);
+    // Hover tooltip (always shows full breakdown)
+    const hit=el("rect",{x,y:T,width:Math.max(bw,0.8),height:plotH,fill:"transparent"},g);
+    const html="<b>Study "+(i+1)+" of "+n+"</b>"
+      +"<br><span class='swatch' style='background:"+POS+"'></span>Reported, not null: "+pct(posH)
+      +"<br><span class='swatch' style='background:"+NULLC+"'></span>Reported, null: "+pct(k)
+      +"<br><span class='swatch' style='background:#fff;border:1px solid #ccc'></span>Not reported: "+pct(1-a);
+    hit.addEventListener('mousemove',e=>showTip(html,e));
+    hit.addEventListener('mouseleave',hideTip);
+  });
+
+  // Average-availability dashed vertical line
+  const fe=data.filter(d=>d.a>0).length/n;
+  el("line",{x1:xf(fe),x2:xf(fe),y1:T,y2:yf(0),stroke:"#3a3f47","stroke-dasharray":"5 4","stroke-width":1},svg);
+
+  // Big summary numbers (top-right annotation)
+  const fB=Math.round(plotH*0.17), xN=W-R-6, yA=T+28;
+  const meanAvail=data.reduce((s,d)=>s+d.a,0)/n;
+  el("text",{x:xN,y:yA,"text-anchor":"end","font-size":15,fill:"#6b7785"},svg).textContent="Results available";
+  el("text",{x:xN,y:yA+fB,"text-anchor":"end","font-size":fB,"font-weight":800,fill:"#a8521c"},svg).textContent=pct0(meanAvail);
+  const nullLabel=el("text",{x:xN,y:yA+fB+28,"text-anchor":"end","font-size":15,fill:"#6b7785",opacity:0},svg);
+  nullLabel.textContent="…of those, reported null";
+  const nullVal=el("text",{x:xN,y:yA+fB+28+fB,"text-anchor":"end","font-size":fB,"font-weight":800,fill:NULLC,opacity:0},svg);
+  nullVal.textContent=pct0(F.null_of_avail);
+
+  // Animate between steps
+  let raf2=null;
+  function animateTo(step){
+    if(raf2) cancelAnimationFrame(raf2);
+    const fromGY=grayBars.map(r=>parseFloat(r.getAttribute('y'))||0);
+    const fromGH=grayBars.map(r=>parseFloat(r.getAttribute('height'))||0);
+    const fromNH=nullBars.map(r=>parseFloat(r.getAttribute('height'))||0);
+    const dur=reduceMotion?0:700, t0=performance.now();
+    (function fr(t){
+      const p=Math.min(1,(t-t0)/(dur||1)), e=1-Math.pow(1-p,3);
+      grayBars.forEach((r,i)=>{
+        const toY=step===0?r._s0y:r._s1y, toH=step===0?r._s0h:r._s1h;
+        r.setAttribute('y',  fromGY[i]+(toY-fromGY[i])*e);
+        r.setAttribute('height',fromGH[i]+(toH-fromGH[i])*e);
+      });
+      nullBars.forEach((r,i)=>{
+        const toH=step===0?0:r._targetH;
+        const h=fromNH[i]+(toH-fromNH[i])*e;
+        r.setAttribute('height',h);
+        r.setAttribute('y',r._topY); // amber anchored at top of available, grows downward
+      });
+      if(p<1) raf2=requestAnimationFrame(fr);
+    })(performance.now());
+  }
+
+  // Legend updates with step
+  const legend=document.getElementById('fdpre-legend');
+  function setLegend(step){
+    if(!legend) return;
+    legend.innerHTML=step===0
+      ? "<span><span class='dot' style='background:"+POS+"'></span>Reported</span>"
+        +"<span><span class='dot' style='background:#fff;border:1px solid #ccc'></span>Not reported (file drawer)</span>"
+      : "<span><span class='dot' style='background:"+POS+"'></span>Reported, not null</span>"
+        +"<span><span class='dot' style='background:"+NULLC+"'></span>Reported, null</span>"
+        +"<span><span class='dot' style='background:#fff;border:1px solid #ccc'></span>Not reported (file drawer)</span>";
+  }
+
+  // Step card text
+  const caps=[
+    "Each bar is one of the "+n+" studies. Its height is the share of the study’s pre-registered hypotheses with an available result. On average across studies, the share is <b>"+pct0(F.ave_frac_avail)+"</b>.",
+    "Many of the available results are null. On average across studies, <b style='color:"+NULLC+"'>"+pct(F.null_of_avail)+"</b> of available results are not statistically significant at the 5% level, shown in amber."
+  ];
+  const stepEls=[...document.querySelectorAll('#fdpre-scrolly .step')];
+  stepEls.forEach((s,i)=>{ const c=s.querySelector('.step-card'); if(c&&caps[i]!=null) c.innerHTML=caps[i]; });
+  const dotsWrap=document.getElementById('fdpre-dots');
+  const dots=caps.map(()=>{ const d=document.createElement('i'); dotsWrap.appendChild(d); return d; });
+
+  let curFdpre=-1;
+  function setStep(k){
+    if(k===curFdpre) return; curFdpre=k;
+    stepEls.forEach((s,i)=>s.classList.toggle('active',i===k));
+    dots.forEach((d,i)=>d.classList.toggle('on',i===k));
+    nullLabel.setAttribute('opacity',k===1?1:0);
+    nullVal.setAttribute('opacity',k===1?1:0);
+    animateTo(k); setLegend(k);
+  }
+
+  // Init step 0
+  setLegend(0);
+  setStep(0); curFdpre=0;
+
+  // Sticky nav height
+  const navEl=document.querySelector('.site-nav');
+  const gfx=document.querySelector('#fdpre-scrolly .scrolly-graphic');
+  function fitNavFd(){ const h=navEl?navEl.offsetHeight:0; if(gfx){ gfx.style.top=h+'px'; gfx.style.height='calc(100vh - '+h+'px)'; } }
+  fitNavFd(); window.addEventListener('resize',fitNavFd);
+
+  // Scroll observer
+  const io2=new IntersectionObserver((es)=>{ es.forEach(en=>{ if(en.isIntersecting) setStep(+en.target.dataset.step); }); },
+    {rootMargin:"-50% 0px -50% 0px",threshold:0});
+  stepEls.forEach(s=>io2.observe(s));
+})();
+
+/* ====================== THE EXPERIMENT: scroll sequence (paper Tables 3-4, Figure 5) ====================== */
+/* Engagement shares, recovered-null shares and pooled effects are typed from the paper's
+   inline_numbers.tex; effects by arm come from window.FIGEFFECTS (Tables 3 and 4). */
+(function(){
+  const FX=window.FIGEFFECTS, svg=document.getElementById('rct-svg');
+  if(!FX||!svg) return;
+  const W=1000,H=480, INK="#14171c", MUT="#6b7785", AX="#c7d0da";
+  const ARMC={T1:"#9a958a", T2:"#a8521c", T3:"#3a3f47"};
+  const ARMN={T1:"Awareness", T2:"Engagement", T3:"Resources"};
+  const N={control:51, T1:90, T2:88, T3:88};
+  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }
+  function txt(x,y,s,o){ const n=el("text",Object.assign({x:x,y:y,fill:INK,"font-size":16},o||{}),svg); n.textContent=s; return n; }
+
+  function ladder(){
+    // Design matrix: one column per arm, one row per component. "+" = added in this arm,
+    // check = carried over from the arm before. No bars, so nothing reads as a quantity.
+    const ACC="#a8521c", OLD="#9a958a", LINE="#ddd6c8";
+    const cols=[["control","Control"],["T1","Awareness"],["T2","Engagement"],["T3","Resources"]];
+    const cx=[400,550,700,850], top=96, rowH=104;
+    const rows=[
+      {lab:["Email: why every pre-registered","result should be reported"], cells:[null,["new",""],["old",""],["old",""]]},
+      {lab:["Results Report for the study"], cells:[null,["new","empty template"],["new","pre-filled with their","hypotheses and our findings"],["old","pre-filled"]]},
+      {lab:["Offer of up to 30 hours of research","assistance, or $1,500"], cells:[null,null,null,["new",""]]}
+    ];
+    cols.forEach((c,j)=>{
+      txt(cx[j],48,c[1],{"text-anchor":"middle","font-size":20,"font-weight":700});
+      txt(cx[j],70,N[c[0]]+" studies",{"text-anchor":"middle","font-size":14,fill:MUT});
+    });
+    rows.forEach((r,i)=>{
+      const y=top+i*rowH, yc=y+rowH/2-8;
+      el("line",{x1:40,x2:930,y1:y,y2:y,stroke:LINE},svg);
+      r.lab.forEach((l,k)=>txt(40,yc+4+(k-(r.lab.length-1)/2)*20,l,{"font-size":16}));
+      r.cells.forEach((cell,j)=>{
+        if(!cell){ el("circle",{cx:cx[j],cy:yc,r:12,fill:"none",stroke:LINE,"stroke-width":1.5},svg); return; }
+        const isNew=cell[0]==="new";
+        el("circle",{cx:cx[j],cy:yc,r:15,fill:isNew?ACC:"#fff",stroke:isNew?ACC:OLD,"stroke-width":2},svg);
+        txt(cx[j],yc+6,isNew?"+":"✓",{"text-anchor":"middle","font-size":isNew?22:16,"font-weight":700,fill:isNew?"#fff":OLD});
+        cell.slice(1).forEach((l,k)=>{ if(l) txt(cx[j],yc+36+k*17,l,{"text-anchor":"middle","font-size":13,fill:isNew?ACC:OLD}); });
+      });
+    });
+    el("line",{x1:40,x2:930,y1:top+3*rowH,y2:top+3*rowH,stroke:LINE},svg);
+    // legend
+    const ly=top+3*rowH+40;
+    el("circle",{cx:330,cy:ly-5,r:10,fill:ACC},svg); txt(330,ly,"+",{"text-anchor":"middle","font-size":16,"font-weight":700,fill:"#fff"});
+    txt(348,ly,"added in this arm",{"font-size":14,fill:MUT});
+    el("circle",{cx:530,cy:ly-5,r:10,fill:"#fff",stroke:OLD,"stroke-width":2},svg); txt(530,ly,"✓",{"text-anchor":"middle","font-size":12,"font-weight":700,fill:OLD});
+    txt(548,ly,"carried over from the arm to its left",{"font-size":14,fill:MUT});
+  }
+
+  // Engagement, walked through stage by stage (paper Table A.2, shares of studies in each arm)
+  const ENG={stages:[["Clicked on their","Results Report"],["Opened the details","of their own study"],["Wrote","back"],["Sent an","informative reply"]],
+    vals:{T1:[82.2,null,51.1,8.9], T2:[92.0,52.3,76.1,30.7], T3:[90.9,47.7,69.3,19.3]}};
+  function engage(k){
+    const cx=[330,500,670,840], cw=140, top=120, rowH=110, ARMS=["T1","T2","T3"];
+    ENG.stages.forEach((h,j)=>{ if(j>k) return;
+      const on=j===k, col=on?INK:MUT;
+      h.forEach((l,i)=>txt(cx[j],44+i*20,l,{"text-anchor":"middle","font-size":15,"font-weight":on?700:400,fill:col}));
+      if(j>0) txt(cx[j]-cw/2-6,top+rowH*1.5-10,"›",{"text-anchor":"middle","font-size":34,fill:"#c7c0b2"});
+    });
+    ARMS.forEach((a,i)=>{
+      const y=top+i*rowH;
+      txt(220,y+40,ARMN[a],{"text-anchor":"end","font-size":19,"font-weight":600});
+      txt(220,y+60,N[a]+" studies",{"text-anchor":"end","font-size":13,fill:MUT});
+      for(let j=0;j<=k;j++){
+        const v=ENG.vals[a][j], x0=cx[j]-cw/2, on=j===k, op=on?1:.4;
+        if(v==null){ txt(cx[j],y+46,"not offered",{"text-anchor":"middle","font-size":14,fill:MUT,opacity:op,"font-style":"italic"}); continue; }
+        el("rect",{x:x0,y:y+42,width:cw,height:22,fill:"#ece6da",opacity:op},svg);
+        el("rect",{x:x0,y:y+42,width:cw*v/100,height:22,fill:ARMC[a],opacity:op},svg);
+        txt(x0,y+32,Math.round(v)+"%",{"font-size":on?24:18,"font-weight":800,fill:ARMC[a],opacity:op});
+      }
+    });
+    txt(500,470,"Share of studies in each arm. The gray track is 100%.",{"text-anchor":"middle","font-size":13,fill:MUT});
+  }
+
+  function question(){
+    txt(500,190,"But did authors change their behavior",{"text-anchor":"middle","font-size":40,"font-weight":700});
+    txt(500,244,"in response to our interventions?",{"text-anchor":"middle","font-size":40,"font-weight":700});
+    el("line",{x1:440,x2:560,y1:290,y2:290,stroke:"#a8521c","stroke-width":3},svg);
+  }
+
+  function forest(outs){
+    const L=230,R=790,T=70, lo=-30, hi=25, xf=v=>L+(v-lo)/(hi-lo)*(R-L);
+    const f1=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(1);
+    const lab={avail:"Available",explained:"Explained",missing:"Missing"};
+    const rowH=Math.min(120,(400-T)/outs.length);
+    el("line",{x1:xf(0),x2:xf(0),y1:T-20,y2:T+rowH*outs.length,stroke:INK,"stroke-width":1.2},svg);
+    [-30,-20,-10,0,10,20].forEach(v=>{ txt(xf(v),T+rowH*outs.length+24,(v>0?"+":v<0?"\u2212":"")+Math.abs(v),{"text-anchor":"middle","font-size":13,fill:MUT}); });
+    txt(xf(0),T+rowH*outs.length+46,"Effect compared with the control group (percentage points, 95% interval)",{"text-anchor":"middle","font-size":13,fill:MUT});
+    outs.forEach((o,i)=>{
+      const y0=T+i*rowH;
+      txt(L-20,y0+rowH/2+6,lab[o],{"text-anchor":"end","font-size":19,"font-weight":700});
+      ["T1","T2","T3"].forEach((a,j)=>{
+        const e=FX[o][a], y=y0+rowH*(0.25+0.25*j);
+        el("line",{x1:xf(e.lo),x2:xf(e.hi),y1:y,y2:y,stroke:ARMC[a],"stroke-width":3},svg);
+        el("circle",{cx:xf(e.est),cy:y,r:8,fill:ARMC[a]},svg);
+        txt(R+24,y+5,ARMN[a]+" "+f1(e.est),{"font-size":15,"font-weight":600,fill:ARMC[a]});
+      });
+    });
+  }
+
+  function nulls(){
+    const vals=[["Available at baseline",64.1,"#9a958a"],["Found in the follow-up",68.4,"#a8521c"]], B=400, top=110, hf=v=>(B-top)*v/100;
+    txt(500,46,"Share of results that are null, treated studies",{"text-anchor":"middle","font-size":18,"font-weight":700});
+    vals.forEach((v,i)=>{
+      const x=270+i*270, h=hf(v[1]);
+      el("rect",{x:x,y:B-h,width:190,height:h,fill:v[2]},svg);
+      txt(x+95,B-h-14,v[1]+"%",{"text-anchor":"middle","font-size":34,"font-weight":800,fill:v[2]});
+      txt(x+95,B+26,v[0],{"text-anchor":"middle","font-size":15});
+    });
+    txt(500,458,"Difference not statistically significant (p = 0.563)",{"text-anchor":"middle","font-size":14,fill:MUT});
+  }
+
+  const STEPS=[ladder, ()=>engage(0), ()=>engage(1), ()=>engage(2), ()=>engage(3), question, ()=>forest(["avail"]), ()=>forest(["avail","explained","missing"]), nulls];
+  const caps=[
+    "We randomly assigned the studies to four arms. Authors in the Control arm were not contacted. The treatments are cumulative, with each arm addressing an additional potential constraint. <b>Awareness</b>: an email and an empty Results Report. <b>Engagement</b>: a Results Report <b>pre-filled</b> with the study’s hypotheses and the results we found. <b>Resources</b>: in addition, an offer of research assistance.",
+    "The interventions generated substantial engagement. In <b>82%</b> of studies in the Awareness arm, and in about <b>91&ndash;92%</b> in the other two arms, at least one author clicked on the Results Report.",
+    "Authors in the Engagement and Resources arms could also open the detailed information about their own study, and in about <b>half</b> of these studies an author did. This information was not part of the Awareness arm.",
+    "About two-thirds of the author teams responded by email: half in the Awareness arm, <b>76%</b> in the Engagement arm and <b>69%</b> in the Resources arm.",
+    "We classify a response as informative if it provided new results or an explanation for why results were unavailable. Informative responses came from <b>31%</b> of studies in the Engagement arm and <b>19%</b> in the Resources arm, compared with <b>9%</b> in the Awareness arm.",
+    "Engagement with the materials does not by itself make results available. To estimate the effects of the interventions, we compare each treatment arm with the control group, whose authors were not contacted.",
+    "The Awareness treatment had no significant effect on the share of available results. The share increased by <b>6.9</b> percentage points in the Engagement arm and by <b>5.5</b> points in the Resources arm. Pooling the two, the increase is <b>6.2</b> points, approximately 11% of initially unavailable results.",
+    "The Awareness treatment increased the share of results for which authors provided an explanation (+5.2 points), but not the share of available results. Pooling Engagement and Resources, the share of <b>missing</b> results, which are neither available nor explained, fell by <b>16.4</b> percentage points, a 26% reduction relative to the control-group mean.",
+    "The newly available results are not more likely to be null. On average across studies, <b>68.4%</b> of newly available results are null, compared with <b>64.1%</b> of results available at baseline, and the difference is not statistically significant."
+  ];
+  const stepEls=[...document.querySelectorAll('#rct-scrolly .step')];
+  stepEls.forEach((s,i)=>{ const c=s.querySelector('.step-card'); if(c) c.innerHTML=caps[i]; });
+  const dotsWrap=document.getElementById('rct-dots');
+  const dots=STEPS.map(()=>{ const d=document.createElement('i'); dotsWrap.appendChild(d); return d; });
+  let cur=-1;
+  function setStep(si){
+    if(si===cur) return; cur=si;
+    clear(); STEPS[si]();
+    stepEls.forEach((e,i)=>e.classList.toggle('active', i===si));
+    dots.forEach((d,i)=>d.classList.toggle('on', i===si));
+  }
+  const navEl=document.querySelector('.site-nav'), gfx=document.querySelector('#rct-scrolly .scrolly-graphic');
+  function fitNav(){ const h=navEl?navEl.offsetHeight:0; if(gfx){ gfx.style.top=h+'px'; gfx.style.height='calc(100vh - '+h+'px)'; } }
+  fitNav(); window.addEventListener('resize', fitNav);
+  const qs=new URLSearchParams(location.search);
+  if(qs.has('rctstep')){
+    const k=Math.max(0,Math.min(STEPS.length-1,parseInt(qs.get('rctstep'),10)||0));
+    const sc=document.getElementById('rct-scrolly'); if(sc) sc.scrollIntoView(); setStep(k);
+  } else {
+    setStep(0);
+    const io=new IntersectionObserver((es)=>{ es.forEach(en=>{ if(en.isIntersecting) setStep(+en.target.dataset.step); }); },
+      {rootMargin:"-50% 0px -50% 0px", threshold:0});
+    stepEls.forEach(s=>io.observe(s));
+  }
+})();
+
+/* ====================== STUDY BY STUDY: follow-up chart with arm picker (paper Figure 5) ====================== */
+(function(){
+  const F = window.FIGPOST;
+  const svg=document.getElementById('fd6-svg'), sel=document.getElementById('arm-select');
+  if(!F||!svg||!sel) return;
+  const W=1000,L=70,R=16,T=16,B=46,H=430, plotW=W-L-R, plotH=H-T-B;
+  const xf=f=>L+f*plotW, yf=v=>T+(1-v)*plotH;
+  const GRAY="#9a958a", GREEN="#a8521c", BLUE="#2f6f9c", INK="#14171c";
+  const NAME={pooled:"all three treatment arms",control:"the control group",T1:"the Awareness arm",T2:"the Engagement arm",T3:"the Resources arm"};
+  const YL={avail:"Hypotheses available (%)", null:"Hypotheses with a null result (%)"};
+  const BASE={avail:"Available at baseline", null:"Null at baseline"};
+  // Pooled captions are the paper's own numbers (inline_numbers.tex); per-arm captions are computed from the same data.
+  const POOLED={
+    avail:"On average across the treated studies, the share of available results increased from <b>43.0%</b> to <b>47.3%</b>, and explanations accounted for another <b>7.9%</b>. In total, <b>55.2%</b> of results are accounted for, and <b>44.8%</b> remain missing.",
+    null:"The share of hypotheses with an available null result rose from <b>28.0%</b> to <b>31.0%</b>. Of the newly found results, <b>68.4%</b> are null, against <b>64.1%</b> of results available at baseline, a difference that is not statistically significant (<i>p</i> = 0.563)."
+  };
+  let outcome='avail';
+
+  function axes(){
+    el("line",{x1:L,x2:W-R,y1:yf(0),y2:yf(0),stroke:"#c7d0da"},svg);
+    el("line",{x1:L,x2:L,y1:T,y2:yf(0),stroke:"#c7d0da"},svg);
+    [0,.25,.5,.75,1].forEach(v=>{
+      el("line",{x1:L-4,x2:L,y1:yf(v),y2:yf(v),stroke:"#c7d0da"},svg);
+      el("text",{x:L-8,y:yf(v)+4,"text-anchor":"end","font-size":12,fill:"#6b7785"},svg).textContent=Math.round(v*100)+"%";
+    });
+    el("text",{x:18,y:T+plotH/2,"font-size":12,fill:INK,"text-anchor":"middle",
+      transform:"rotate(-90 18 "+(T+plotH/2)+")"},svg).textContent=YL[outcome];
+  }
+
+  function render(){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const arm=sel.value, V= arm==='pooled' ? F.panels[outcome] : F.byarm[arm][outcome];
+    axes();
+    el("text",{x:L+plotW/2,y:H-8,"text-anchor":"middle","font-size":12,fill:"#6b7785"},svg)
+      .textContent="Each bar = one study in "+NAME[arm]+" (N="+V.n_studies+"), sorted";
+    const bars=V.bars, n=bars.length, bw=plotW/n;
+    bars.forEach((d,i)=>{
+      const x=xf(0)+i*bw, w=Math.max(bw-0.3,0.8);
+      const g=el("g",{class:"fd6-bar"},svg);
+      if (d.gray>0)  el("rect",{x:x,y:yf(d.gray),width:w,height:plotH*d.gray,fill:GRAY},g);
+      if (d.green>0) el("rect",{x:x,y:yf(d.gray+d.green),width:w,height:plotH*d.green,fill:GREEN},g);
+      if (d.blue>0)  el("rect",{x:x,y:yf(d.gray+d.green+d.blue),width:w,height:plotH*d.blue,fill:BLUE},g);
+      const hit=el("rect",{x:x,y:T,width:w,height:plotH,fill:"transparent"},g);
+      const html="<b>Study "+(i+1)+" of "+n+"</b>"
+        +"<br><span class='swatch' style='background:"+GRAY+"'></span>"+BASE[outcome]+": "+pct(d.gray)
+        +"<br><span class='swatch' style='background:"+GREEN+"'></span>Found in follow-up: "+pct(d.green)
+        +"<br><span class='swatch' style='background:"+BLUE+"'></span>Explained: "+pct(d.blue);
+      hit.addEventListener('mousemove',e=>showTip(html,e));
+      hit.addEventListener('mouseleave',hideTip);
+    });
+    document.getElementById('fd6-legend').innerHTML=
+      "<span><span class='dot' style='background:"+GRAY+"'></span>"+BASE[outcome]+"</span>"
+     +"<span><span class='dot' style='background:"+GREEN+"'></span>Found in follow-up</span>"
+     +"<span><span class='dot' style='background:"+BLUE+"'></span>Explanation for no result</span>"
+     +"<span><span class='dot' style='background:#fff;border:1px solid #ccc'></span>Missing</span>";
+    let cap;
+    if (arm==='pooled') cap=POOLED[outcome];
+    else if (outcome==='avail'){
+      const r1=x=>Math.round(1000*x)/10, a0=r1(V.mean_gray), a1=r1(V.mean_gray+V.mean_green), b=r1(V.mean_blue), rem=Math.round(10*(100-a1-b))/10;
+      cap="In "+NAME[arm]+", the share of available results went from <b>"+a0+"%</b> to <b>"+a1+"%</b>, explanations accounted for <b>"+b+"%</b>, and <b>"+rem+"%</b> remain missing."+(arm==='control'?" Authors in the control group were not contacted.":"");
+    }
+    else cap="In "+NAME[arm]+", the share of hypotheses with an available null result went from <b>"+pct(V.mean_gray)+"</b> to <b>"+pct(V.mean_gray+V.mean_green)+"</b>.";
+    document.getElementById('fd6-caption').innerHTML=cap;
+  }
+
+  sel.addEventListener('change',render);
+  document.querySelectorAll('#fd6-toggle .viz-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#fd6-toggle .viz-btn').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on'); outcome=btn.dataset.key; render();
+    });
+  });
+  render();
+})();
+
+/* ====================== AVAILABILITY BY CONTEXT (Table 2) ====================== */
+/* One figure, selected via dropdown. Per-study texture (gray reported-not-null,
+   amber reported-null, empty = file drawer) with big Available / Null numbers. */
+(function(){
+  const C=window.FIGCTX;
+  const sel=document.getElementById('ctx-select'), fig=document.getElementById('ctx-figure'), cap=document.getElementById('ctx-caption');
+  if(!C||!sel||!fig) return;
+  const POS="#9a958a", NULLC="#d68a3a", INK="#14171c";
+
+  function bigNums(svg,o){
+    const fB=Math.round(o.plotH*0.17), x=o.W-o.R-6, yA=o.T+28;
+    el("text",{x:x,y:yA,"text-anchor":"end","font-size":15,fill:"#6b7785"},svg).textContent="Results available";
+    el("text",{x:x,y:yA+fB,"text-anchor":"end","font-size":fB,"font-weight":800,fill:"#a8521c"},svg).textContent=pct0(o.ave);
+    if(o.hasNull && o.nullOfAvail>0){
+      const yN=yA+fB+30;
+      el("text",{x:x,y:yN,"text-anchor":"end","font-size":15,fill:"#6b7785"},svg).textContent="…of those, reported null";
+      el("text",{x:x,y:yN+fB,"text-anchor":"end","font-size":fB,"font-weight":800,fill:NULLC},svg).textContent=pct0(o.nullOfAvail);
+    }
+  }
+
+  function drawGroup(g){
+    const bars=g.bars, hasNull=!!g.null;
+    const W=1000,H=360,L=70,R=16,T=16,B=46, plotW=W-L-R, plotH=H-T-B, xf=f=>L+f*plotW, yf=v=>T+(1-v)*plotH;
+    const svg=el('svg',{viewBox:"0 0 "+W+" "+H, role:"img"});
+    el('line',{x1:L,x2:W-R,y1:yf(0),y2:yf(0),stroke:"#c7d0da"},svg);
+    el('line',{x1:L,x2:L,y1:T,y2:yf(0),stroke:"#c7d0da"},svg);
+    [0,.25,.5,.75,1].forEach(v=>{ el('line',{x1:L-4,x2:L,y1:yf(v),y2:yf(v),stroke:"#c7d0da"},svg);
+      el('text',{x:L-8,y:yf(v)+4,"text-anchor":"end","font-size":13,fill:"#6b7785"},svg).textContent=Math.round(v*100)+"%"; });
+    el('text',{x:20,y:T+plotH/2,"font-size":13,fill:INK,"text-anchor":"middle",transform:"rotate(-90 20 "+(T+plotH/2)+")"},svg).textContent="Hypotheses found (%)";
+    const n=bars.length, bw=plotW/n;
+    el('text',{x:L+plotW/2,y:H-8,"text-anchor":"middle","font-size":12,fill:"#6b7785"},svg).textContent="Each bar = one study (N="+n+"), sorted";
+    bars.forEach((d,i)=>{ const x=xf(0)+i*bw, w=Math.max(bw,0.5), a=d.a, k=Math.min(d.k,a), posH=a-k, gp=el('g',{},svg);
+      if(posH>0) el('rect',{x:x,y:yf(posH),width:w,height:plotH*posH,fill:POS},gp);
+      if(k>0)    el('rect',{x:x,y:yf(a),width:w,height:plotH*k,fill:NULLC},gp);
+      const hit=el('rect',{x:x,y:T,width:Math.max(bw,0.8),height:plotH,fill:"transparent"},gp);
+      const html=hasNull
+        ? "<b>Study "+(i+1)+" of "+n+"</b><br><span class='swatch' style='background:"+POS+"'></span>Reported, not null: "+pct(posH)+"<br><span class='swatch' style='background:"+NULLC+"'></span>Reported, null: "+pct(k)+"<br><span class='swatch' style='background:#fff;border:1px solid #ccc'></span>Not reported: "+pct(1-a)
+        : "<b>Study "+(i+1)+" of "+n+"</b><br>Found: "+pct(a)+"<br>In drawer: "+pct(1-a);
+      hit.addEventListener('mousemove',e=>showTip(html,e));
+      hit.addEventListener('mouseleave',hideTip);
+    });
+    bigNums(svg,{ave:g.ave, nullOfAvail:g.null_of_avail, hasNull:hasNull, W:W, R:R, T:T, plotH:plotH});
+    return svg;
+  }
+
+  function render(ci,gi){
+    const g=C.contexts[ci].groups[gi];
+    fig.innerHTML='';
+    const head=document.createElement('div'); head.className='ctx-head';
+    head.innerHTML="<h4>"+g.label+"</h4><div class='sub'>"+g.n+" studies &middot; file drawer <b>"+pct0(g.file_drawer)+"</b></div>";
+    fig.appendChild(head);
+    fig.appendChild(drawGroup(g));
+    cap.innerHTML="Each bar is one study in the group, sorted by the share of available results. Gray shows available results that are not null, amber available null results, and white space missing results.";
+  }
+
+  C.contexts.forEach((ctx,ci)=>{
+    const og=document.createElement('optgroup'); og.label=ctx.label;
+    ctx.groups.forEach((g,gi)=>{ const o=document.createElement('option'); o.value=ci+':'+gi; o.textContent=g.label; og.appendChild(o); });
+    sel.appendChild(og);
+  });
+  sel.addEventListener('change',()=>{ const a=sel.value.split(':'); render(+a[0],+a[1]); });
+  const ci0=Math.max(0,C.contexts.findIndex(c=>c.key==='def'));
+  sel.value=ci0+':0'; render(ci0,0);
+})();
+
+/* ====================== NULL RESULTS ACROSS STUDIES (paper Figure 3) ====================== */
+(function(){
+  const D=window.FIGNULL, svg=document.getElementById('null-svg');
+  if(!D||!svg) return;
+  const BAR="#9a958a", AXIS="#c7d0da", MUT="#6b7785", INK="#14171c", TRUTH="#a8521c";
+  const W=1000,H=420,L=70,R=28,T=40,B=64, plotW=W-L-R, plotH=H-T-B, ymax=0.30;
+  const xf=v=>L+v*plotW, yf=v=>T+plotH*(1-v/ymax);
+  el("line",{x1:L,x2:W-R,y1:yf(0),y2:yf(0),stroke:AXIS},svg);
+  [0,.1,.2,.3].forEach(v=>{
+    el("line",{x1:L,x2:W-R,y1:yf(v),y2:yf(v),stroke:v?"#eee9df":AXIS},svg);
+    el("text",{x:L-10,y:yf(v)+4,"text-anchor":"end","font-size":13,fill:MUT},svg).textContent=Math.round(100*v)+"%";
+  });
+  for(let p=0;p<=100;p+=10) el("text",{x:xf(p/100),y:yf(0)+22,"text-anchor":"middle","font-size":13,fill:MUT},svg).textContent=p+"%";
+  el("text",{x:L+plotW/2,y:H-10,"text-anchor":"middle","font-size":13,fill:INK},svg).textContent="Share of a study\u2019s available results that are null";
+  el("text",{x:18,y:T+plotH/2,"text-anchor":"middle","font-size":13,fill:INK,transform:"rotate(-90 18 "+(T+plotH/2)+")"},svg).textContent="Share of studies";
+  const gap=6;
+  D.bins.forEach(b=>{
+    const x=xf(b.lo)+gap/2, w=xf(b.hi)-xf(b.lo)-gap, h=plotH*b.share/ymax;
+    const r=el("rect",{x:x,y:yf(0)-h,width:w,height:h,fill:BAR,rx:2},svg);
+    const tip="<b>"+Math.round(100*b.lo)+"&ndash;"+Math.round(100*b.hi)+"% null</b><br>"+pct(b.share)+" of studies";
+    r.addEventListener('mousemove',e=>showTip(tip,e)); r.addEventListener('mouseleave',hideTip);
+  });
+  el("line",{x1:xf(D.mean),x2:xf(D.mean),y1:T-6,y2:yf(0),stroke:TRUTH,"stroke-width":2.5},svg);
+  D.ci.forEach(c=>el("line",{x1:xf(c),x2:xf(c),y1:T-6,y2:yf(0),stroke:TRUTH,"stroke-width":1.6,"stroke-dasharray":"5 4"},svg));
+  el("text",{x:xf(D.mean),y:T-14,"text-anchor":"middle","font-size":14,"font-weight":700,fill:TRUTH},svg).textContent="Average "+pct(D.mean);
+  el("text",{x:L,y:T-14,"text-anchor":"start","font-size":12,fill:MUT},svg).textContent=D.n+" studies with available results \u00b7 dashed lines: 95% interval of the average";
+})();
+
+/* ====================== EXPERT PRIORS: scroll-morph (no-consensus -> reality, two metrics) ====================== */
+/* A flat "no consensus" ceiling drops to the forecast distribution for the fraction
+   AVAILABLE and marks reality, then morphs to the fraction-NULL distribution and marks
+   reality there too. Forecasters clustered tightly but missed both. */
+(function(){
+  const P = window.FIGPRIORS;
+  const svg = document.getElementById('ep-svg');
+  if(!P || !svg) return;
+  const BAR="#9a958a", AXIS="#c7d0da", MUT="#6b7785", INK="#14171c", TRUTH="#a8521c", GUESS="#3f444c";
+  const W=1000,H=480,L=60,R=28,T=46,B=64, plotW=W-L-R, plotH=H-T-B;
+  const xf=p=>L+(p/100)*plotW;
+  const M = {
+    avail: { d:P.avail, title:"Predicted fraction of pre-registered results that ever become available" },
+    nul:   { d:P.nul,   title:"Predicted fraction of reported results that are null" }
+  };
+  const A=P.avail, Nl=P.nul;
+  const ymax = Math.max(0.30, A.max_share*1.06, Nl.max_share*1.06);
+  const STEPS = [
+    {m:"avail", mode:"flat"},
+    {m:"avail", mode:"drop"},
+    {m:"avail", mode:"mark"},
+    {m:"nul",   mode:"drop"},
+    {m:"nul",   mode:"mark"},
+    {mode:"char", a:{rows:1,data:false}},
+    {mode:"char", a:{rows:1,data:true}},
+    {mode:"char", a:{rows:4,data:true}},
+    {mode:"char", a:{rows:4,data:true}, n:{rows:1,data:false}},
+    {mode:"char", a:{rows:4,data:true}, n:{rows:1,data:true}},
+    {mode:"char", a:{rows:4,data:true}, n:{rows:4,data:true}}
+  ];
+  const caps=[
+    "As a reference point, flat bars show what the forecasts would look like if every share were equally likely.",
+    "The actual forecasts of the share of available results are concentrated at low values. Nearly half of the experts expected <b>20% or less</b>.",
+    "On average, experts expected <b>27%</b>, compared with <b style='color:"+TRUTH+"'>42%</b> in the data. Only 21% of experts expected a higher share than we observe. Their forecasts are closer to the <b>24%</b> we find under our strictest definition of availability, results reported in the main body of a paper without modifications.",
+    "The second forecast concerns the share of available results that are null. These forecasts are also concentrated at low values.",
+    "On average, experts expected <b>37%</b>, compared with <b style='color:"+TRUTH+"'>64.5%</b> in the data. 91% of experts underestimated this share, and 69% expected the majority of available results to be statistically significant.",
+    "Experts also forecast how the share of available results differs across study characteristics. For studies with a <b>pre-analysis plan</b>, 69% expected a <b>higher</b> share.",
+    "In the data, the share is <b>3.2</b> percentage points higher for studies with a pre-analysis plan, and the difference is not statistically significant.",
+    "Across the four characteristics, experts tended to expect a higher share of available results in low- and middle-income countries, where we find a share <b>12.0</b> percentage points lower. Most experts expected no difference for top-5 journals, where we find a share <b>14.0</b> points lower.",
+    "The same comparison for the share of available results that are null, shown below. For studies with a pre-analysis plan, 69% of experts expected a <b>higher</b> share.",
+    "In the data, the share is <b>5.3</b> percentage points higher for studies with a pre-analysis plan, and the difference is not statistically significant.",
+    "Experts expected fewer null results in published studies and in studies published in top-5 journals. We find a statistically significant difference only for <b>top-5 journals</b>, where the share of null results is 14.0 percentage points lower."
+  ];
+  const stepEls=[...document.querySelectorAll('#ep-scrolly .step')];
+  stepEls.forEach((s,i)=>{ const c=s.querySelector('.step-card'); if(c && caps[i]!=null) c.innerHTML=caps[i]; });
+  const dotsWrap=document.getElementById('ep-dots');
+  const dots=STEPS.map(()=>{ const d=document.createElement('i'); dotsWrap.appendChild(d); return d; });
+
+  // x-axis (shared 0-100%); the title is metric-specific and updates per step
+  el("line",{x1:L,x2:W-R,y1:T+plotH,y2:T+plotH,stroke:AXIS,"stroke-width":1.2},svg);
+  [0,20,40,60,80,100].forEach(p=>{
+    el("line",{x1:xf(p),x2:xf(p),y1:T+plotH,y2:T+plotH+5,stroke:AXIS},svg);
+    el("text",{x:xf(p),y:T+plotH+22,"text-anchor":"middle","font-size":13,fill:MUT},svg).textContent=p+"%";
+  });
+  const titleEl=el("text",{x:L+plotW/2,y:H-10,"text-anchor":"middle","font-size":13,fill:INK},svg);
+  titleEl.textContent=M.avail.title;
+
+  // bars (10 bins; both metrics share the bin layout)
+  const gap=6;
+  const bars=A.bins.map(b=>{
+    const x=xf(b.lo)+gap/2, w=(xf(b.hi)-xf(b.lo))-gap;
+    return el("rect",{x:x,width:w,fill:BAR,rx:2},svg);
+  });
+
+  // markers, rebuilt per metric, shown only on "mark" steps
+  const mG=el("g",{opacity:0,style:"transition:opacity .4s ease"},svg);
+  // everything drawn so far is the histogram layer; the characteristic view is a second layer
+  const hG=document.createElementNS(SVGNS,"g"); [...svg.childNodes].forEach(n=>hG.appendChild(n)); svg.appendChild(hG);
+  hG.setAttribute("style","transition:opacity .4s ease");
+  const cG=el("g",{opacity:0,style:"transition:opacity .4s ease"},svg);
+  // Figure 4 C (available) on top, D (null) below, at fixed positions in a taller view.
+  const CH_H=680;
+  function drawPanel(out, nRows, withData, y0){
+    const LAB0=30, B0=320, BW=250, D0=640, D1=960, lo=-30, hi=20, dx=v=>D0+(v-lo)/(hi-lo)*(D1-D0);
+    const top=y0+92, rowH=52, LESS="#e6e0d4", SAME="#c4bcac", MORE="#7f786c";
+    const t=(x,y,s,o)=>{ const n=el("text",Object.assign({x:x,y:y,fill:INK,"font-size":15},o||{}),cG); n.textContent=s; return n; };
+    t(LAB0,y0+24,out==="avail"?"Share of results available":"Share of available results that are null",{"font-size":18,"font-weight":700});
+    t(B0+BW/2,y0+50,"What forecasters expected",{"text-anchor":"middle","font-size":14,"font-weight":700,fill:MUT});
+    t((D0+D1)/2,y0+50,"What we found",{"text-anchor":"middle","font-size":14,"font-weight":700,fill:withData?TRUTH:"#cfc8ba"});
+    [["Less",LESS],["Same",SAME],["More",MORE]].forEach((c,i)=>{
+      el("rect",{x:B0+i*86,y:y0+60,width:11,height:11,fill:c[1]},cG); t(B0+i*86+16,y0+70,c[0],{"font-size":12,fill:MUT}); });
+    const yEnd=top+4*rowH-12;
+    el("line",{x1:dx(0),x2:dx(0),y1:top-6,y2:yEnd,stroke:withData?INK:"#d9d2c4","stroke-width":1.2},cG);
+    [-30,-20,-10,0,10,20].forEach(v=>t(dx(v),yEnd+17,(v>0?"+":v<0?"−":"")+Math.abs(v),{"text-anchor":"middle","font-size":12,fill:MUT}));
+    t((D0+D1)/2,yEnd+32,"Difference in the data, percentage points (95% interval)",{"text-anchor":"middle","font-size":11,fill:MUT});
+    t((D0+D1)/2,yEnd+46,"Filled dot: significant at the 5% level",{"text-anchor":"middle","font-size":11,fill:MUT});
+    for(let i=0;i<nRows;i++){
+      const r=P.chars[out][i], y=top+i*rowH;
+      const words=r.label.split(" "), lines=[]; let ln="";
+      words.forEach(w=>{ if(ln && (ln+" "+w).length>24){ lines.push(ln); ln=w; } else ln=(ln?ln+" ":"")+w; }); lines.push(ln);
+      lines.forEach((l,k)=>t(LAB0,y+18+(k-(lines.length-1)/2)*16,l,{"font-size":14,"font-weight":600}));
+      let x=B0;
+      [[r.less,LESS,INK],[r.same,SAME,INK],[r.more,MORE,"#fff"]].forEach(c=>{
+        const w=BW*c[0]/100; el("rect",{x:x,y:y+4,width:w,height:26,fill:c[1]},cG);
+        if(c[0]>=9) t(x+w/2,y+22,Math.round(c[0])+"%",{"text-anchor":"middle","font-size":12,"font-weight":700,fill:c[2]});
+        x+=w;
+      });
+      if(withData){
+        const yc=y+17, sig=r.p<0.05;
+        el("line",{x1:dx(r.lo),x2:dx(r.hi),y1:yc,y2:yc,stroke:TRUTH,"stroke-width":3},cG);
+        el("circle",{cx:dx(r.est),cy:yc,r:6.5,fill:sig?TRUTH:"#fff",stroke:TRUTH,"stroke-width":2.5},cG);
+        t(dx(Math.max(r.hi,0))+8,yc+4,(r.est>0?"+":r.est<0?"−":"")+Math.abs(r.est).toFixed(1),{"font-size":12,"font-weight":700,fill:TRUTH});
+      } else {
+        t((D0+D1)/2,y+24,"?",{"text-anchor":"middle","font-size":22,"font-weight":700,fill:"#cfc8ba"});
+      }
+    }
+  }
+  function drawChars(s){
+    while(cG.firstChild) cG.removeChild(cG.firstChild);
+    drawPanel("avail", s.a.rows, s.a.data, 0);
+    if(s.n){ el("line",{x1:30,x2:970,y1:342,y2:342,stroke:"#e2dccf"},cG); drawPanel("null", s.n.rows, s.n.data, 356); }
+  }
+  function drawMarkers(m){
+    while(mG.firstChild) mG.removeChild(mG.firstChild);
+    const d=M[m].d;
+    // as in the paper's Figure 4 A-B: solid lines for the two averages, and their
+    // 95% confidence intervals (mean +/- 1.96 SE) as broken lines in the same colour
+    [[d.mean_prior,d.prior_ci,GUESS,"Average forecast "+Math.round(d.mean_prior)+"%",T-26],
+      [d.actual,   d.actual_ci,TRUTH,"Data "+(Math.round(d.actual*10)/10)+"%",T-8 ]].forEach(k=>{
+      k[1].forEach(c=>el("line",{x1:xf(c),x2:xf(c),y1:T+8,y2:T+plotH,stroke:k[2],"stroke-width":1.6,"stroke-dasharray":"5 4"},mG));
+      el("line",{x1:xf(k[0]),x2:xf(k[0]),y1:T-2,y2:T+plotH,stroke:k[2],"stroke-width":2},mG);
+      el("text",{x:xf(k[0]),y:k[4],"text-anchor":"middle","font-size":13,"font-weight":700,fill:k[2]},mG).textContent=k[3];
+    });
+    el("text",{x:W-R,y:T-26,"text-anchor":"end","font-size":12,fill:MUT},mG).textContent="Dashed lines: 95% interval of each average";
+  }
+
+  function targetH(si){ const s=STEPS[si];
+    if(s.mode==="flat") return bars.map(()=>plotH);
+    return M[s.m].d.bins.map(b=>(b.share/ymax)*plotH);
+  }
+  function setBars(hs){ bars.forEach((r,i)=>{ const h=Math.max(0,hs[i]); r.setAttribute('y',T+plotH-h); r.setAttribute('height',h); }); }
+  let raf=null;
+  function animateTo(si){
+    if(raf) cancelAnimationFrame(raf);
+    const from=bars.map(r=>+r.getAttribute('height')||0), to=targetH(si);
+    if(reduceMotion){ setBars(to); return; }
+    const dur=750, t0=performance.now();
+    (function fr(t){ const e=Math.min(1,(t-t0)/dur), q=1-Math.pow(1-e,3);
+      setBars(from.map((h,i)=>h+(to[i]-h)*q)); if(e<1) raf=requestAnimationFrame(fr); })(performance.now());
+  }
+  function setStep(si){
+    const s=STEPS[si];
+    if(s.mode==="char"){
+      svg.setAttribute('viewBox','0 0 1000 '+CH_H);
+      drawChars(s); hG.setAttribute('opacity',0); cG.setAttribute('opacity',1);
+    } else {
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);
+      hG.setAttribute('opacity',1); cG.setAttribute('opacity',0);
+      titleEl.textContent=M[s.m].title;
+      animateTo(si);
+      if(s.mode==="mark"){ drawMarkers(s.m); mG.setAttribute('opacity',1); }
+      else { mG.setAttribute('opacity',0); }
+    }
+    stepEls.forEach((e,i)=>e.classList.toggle('active', i===si));
+    dots.forEach((d,i)=>d.classList.toggle('on', i===si));
+  }
+
+  setBars(targetH(0));
+  const navEl=document.querySelector('.site-nav'), gfx=document.querySelector('#ep-scrolly .scrolly-graphic');
+  function fitNav(){ const h=navEl?navEl.offsetHeight:0; if(gfx){ gfx.style.top=h+'px'; gfx.style.height='calc(100vh - '+h+'px)'; } }
+  fitNav(); window.addEventListener('resize', fitNav);
+
+  const qs=new URLSearchParams(location.search);
+  if(qs.has('epstep')){
+    const k=Math.max(0,Math.min(STEPS.length-1,parseInt(qs.get('epstep'),10)||0));
+    const sc=document.getElementById('ep-scrolly'); if(sc) sc.scrollIntoView(); setStep(k);
+  } else {
+    setStep(0);
+    const io=new IntersectionObserver((es)=>{ es.forEach(en=>{ if(en.isIntersecting) setStep(+en.target.dataset.step); }); },
+      {rootMargin:"-50% 0px -50% 0px", threshold:0});
+    stepEls.forEach(s=>io.observe(s));
+  }
+})();
+
+</script>
+
+</body>
+</html>
